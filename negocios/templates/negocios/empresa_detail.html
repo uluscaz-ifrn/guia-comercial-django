@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+<div class="card-body">
+<h3>{{ object.nome }}</h3>
+<p><strong>Categoria:</strong> {{ object.categoria }}</p>
+<p><strong>Endereço:</strong> {{ object.endereco }}</p>
+<p><strong>WhatsApp:</strong> {{ object.whatsapp }}</p>
+<p><strong>Instagram:</strong> {{ object.instagram }}</p>
+<p>{{ object.descricao }}</p>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %} {% block content %}
+<h2>Empresas</h2>
+
+<form method="get" class="row mb-4">
+    <div class="col-md-4">
+        <input
+            type="text"
+            name="nome"
+            class="form-control"
+            placeholder="Buscar por nome"
+        />
+    </div>
+    <div class="col-md-4">
+        <select name="categoria" class="form-select">
+            <option value="">Todas Categorias</option>
+            {% for cat in categorias %}
+            <option value="{{ cat.id }}">{{ cat.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4">
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+<div class="row">
+    {% for empresa in empresas %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if empresa.logotipo %}
+            <img
+                src="{{ empresa.logotipo.url }}"
+                class="card-img-top bg-white"
+                style="height: 200px; object-fit: cover"
+            />
+            {% else %}
+            <div
+                class="d-flex align-items-center justify-content-center"
+                style="height: 200px; background: #f8f9fa"
+            >
+                <span class="text-muted">Sem logo</span>
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ empresa.nome }}</h5>
+                <p class="card-text">
+                    {{ empresa.descricao|truncatewords:15 }}
+                </p>
+
+                <a
+                    href="{% url 'empresa_detail' empresa.slug %}"
+                    class="btn btn-outline-primary btn-sm"
+                >
+                    Ver mais
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Nenhuma empresa encontrada.</p>
+    {% endfor %}
+</div>
+
+<nav>
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a
+                class="page-link"
+                href="?page={{ page_obj.previous_page_number }}"
+                >Anterior</a
+            >
+        </li>
+        {% endif %}
+
+        <li class="page-item disabled">
+            <span class="page-link">
+                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages
+                }}
+            </span>
+        </li>
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}"
+                >Próxima</a
+            >
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+
+{% endblock %}
